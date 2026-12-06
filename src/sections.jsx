@@ -40,7 +40,7 @@ export function Hero() {
       <p className="sub">Building digital experiences through technology and creativity.</p>
       <div className="cta">
         <a className="btn primary" href="#work" onClick={(e) => { e.preventDefault(); document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }); }}>Explore my work</a>
-        <a className="btn" href={profile.cv} download>Download CV</a>
+        <a className="btn" href={profile.cv} download="Fathil_Ahamed_Resume.pdf">Download CV</a>
       </div>
     </section>
   );
@@ -54,7 +54,7 @@ export const About = () => (
       <div><dt>Based in</dt><dd>{profile.location}</dd></div>
       <div><dt>Internship</dt><dd>Software Development Intern, Cognifyz Technologies (online, completed)</dd></div>
     </dl>
-    <a className="btn" href={profile.cv} download data-reveal>Download CV</a>
+    <a className="btn" href={profile.cv} download="Fathil_Ahamed_Resume.pdf" data-reveal>Download CV</a>
   </section>
 );
 

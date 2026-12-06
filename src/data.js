@@ -5,7 +5,7 @@ export const profile = {
   phone: "+91 9944728388",
   whatsapp: "https://wa.me/919944728388",
   location: "Coimbatore, Tamil Nadu, India",
-  cv: "/Fathil_Ahamed_CV.pdf", // put your PDF in /public
+  cv: `${import.meta.env.BASE_URL}Fathil_Ahamed_Resume.pdf`,
   links: {
     GitHub: "https://github.com/fathilahamed2006-cmd",
     LinkedIn: "https://linkedin.com/in/fathilahamed",

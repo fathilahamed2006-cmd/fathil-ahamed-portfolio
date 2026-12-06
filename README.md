@@ -27,5 +27,5 @@ for GitHub Pages builds.
 
 Before shipping:
 1. Copy `.env.example` to `.env`, set `VITE_FORMSPREE_ID` (formspree.io) so the contact form delivers to your inbox.
-2. Add your CV as `public/Fathil_Ahamed_CV.pdf`.
+2. The current resume is `public/Fathil_Ahamed_Resume.pdf`.
 3. Add real artwork to `public/gallery/` and set `src`/`alt` in `src/data.js`; add project screenshots (`image`), confirmed `stack`, and `github` links the same way.
