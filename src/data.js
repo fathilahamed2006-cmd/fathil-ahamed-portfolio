@@ -5,7 +5,7 @@ export const profile = {
   phone: "+91 9944728388",
   whatsapp: "https://wa.me/919944728388",
   location: "Coimbatore, Tamil Nadu, India",
-  cv: `${import.meta.env.BASE_URL}Fathil_Ahamed_Resume.pdf`,
+  cv: "/Fathil_Ahamed_CV.pdf", // put your PDF in /public
   links: {
     GitHub: "https://github.com/fathilahamed2006-cmd",
     LinkedIn: "https://linkedin.com/in/fathilahamed",
@@ -23,6 +23,13 @@ export const skills = {
 };
 // stack / features / github: fill only when confirmed. Empty arrays are hidden in the UI.
 export const projects = [
+  { slug: "dineslot", title: "DineSlot", tag: "Every Table Has a Story.",
+    subtitle: "Premium Restaurant Website & 3D Reservation Experience",
+    description: "A premium restaurant website experience with immersive 3D storytelling, interactive table selection, and a reservation demonstration.",
+    details: "DineSlot is a premium restaurant website experience featuring an immersive 3D environment, interactive table selection, and a functional restaurant reservation demonstration. It combines cinematic storytelling, elegant hospitality-inspired design, and interactive booking workflows.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js", "React Three Fiber", "Drei", "GSAP"],
+    features: ["Cinematic restaurant website experience", "Immersive 3D dining environment and interactive table selection", "Restaurant menu and signature dishes", "Reservation form with simulated confirmation experience", "Demonstration admin dashboard", "Responsive layouts and animations"],
+    live: "https://dineslot.vercel.app/", github: "https://github.com/fathilahamed2006-cmd/dineslot", image: null },
   { slug: "renting-out", title: "Renting Out", tag: "Workspace marketplace",
     description: "A workspace rental marketplace connecting workspace providers and receivers for flexible workspace rentals.",
     stack: [], features: ["Connects workspace providers with receivers", "Built for flexible workspace rentals"], live: null, github: null, image: null },

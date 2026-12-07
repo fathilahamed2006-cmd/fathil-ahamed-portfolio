@@ -40,7 +40,7 @@ export function Hero() {
       <p className="sub">Building digital experiences through technology and creativity.</p>
       <div className="cta">
         <a className="btn primary" href="#work" onClick={(e) => { e.preventDefault(); document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }); }}>Explore my work</a>
-        <a className="btn" href={profile.cv} download="Fathil_Ahamed_Resume.pdf">Download CV</a>
+        <a className="btn" href={profile.cv} download>Download CV</a>
       </div>
     </section>
   );
@@ -54,7 +54,7 @@ export const About = () => (
       <div><dt>Based in</dt><dd>{profile.location}</dd></div>
       <div><dt>Internship</dt><dd>Software Development Intern, Cognifyz Technologies (online, completed)</dd></div>
     </dl>
-    <a className="btn" href={profile.cv} download="Fathil_Ahamed_Resume.pdf" data-reveal>Download CV</a>
+    <a className="btn" href={profile.cv} download data-reveal>Download CV</a>
   </section>
 );
 
@@ -85,10 +85,23 @@ export const Work = () => (
   <section id="work" className="sec">
     <h2 className="title" data-reveal>Selected projects</h2>
     {projects.map((p, i) => (
-      <a key={p.slug} href={`#/project/${p.slug}`} className="proj" data-reveal>
-        <div className="vis"><Visual p={p} /></div>
-        <div className="meta"><span className="tag">{p.tag}</span><h3>{p.title}</h3><p>{p.description}</p><span className="more">View project</span></div>
-      </a>
+      <article key={p.slug} className="proj" data-reveal>
+        <a className="project-preview" href={`#/project/${p.slug}`} aria-label={`View ${p.title} project details`}>
+          <div className="vis"><Visual p={p} /></div>
+        </a>
+        <div className="meta">
+          <span className="tag">{p.tag}</span>
+          <h3><a className="project-title" href={`#/project/${p.slug}`}>{p.title}</a></h3>
+          {p.subtitle && <p className="project-subtitle">{p.subtitle}</p>}
+          <p>{p.description}</p>
+          {p.stack.length > 0 && <ul className="project-stack" aria-label={`${p.title} technologies`}>{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>}
+          <div className="project-actions">
+            <a className="more" href={`#/project/${p.slug}`}>View project</a>
+            {p.live && <a className="btn primary" href={p.live} target="_blank" rel="noopener noreferrer">Live demo</a>}
+            {p.github && <a className="btn" href={p.github} target="_blank" rel="noopener noreferrer">GitHub</a>}
+          </div>
+        </div>
+      </article>
     ))}
   </section>
 );
@@ -99,7 +112,9 @@ export const ProjectDetail = ({ slug }) => {
   return (
     <section className="sec detail">
       <a href="#/" className="back">Back to work</a>
-      <h1 className="title">{p.title}</h1><p className="lead">{p.description}</p>
+      <h1 className="title">{p.title}</h1>
+      {p.subtitle && <p className="project-subtitle detail-subtitle">{p.subtitle}</p>}
+      <p className="lead">{p.details || p.description}</p>
       <div className="vis big"><Visual p={p} /></div>
       <div className="split">
         <div><h3>Key features</h3><ul className="plain">{p.features.map((f) => <li key={f}>{f}</li>)}</ul></div>
