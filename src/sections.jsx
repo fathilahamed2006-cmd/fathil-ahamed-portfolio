@@ -77,6 +77,119 @@ export function Skills() {
   );
 }
 
+const getHost = (url) => {
+  try {
+    return new URL(url).host;
+  } catch {
+    return "";
+  }
+};
+
+function BrowserMockup({ p, isDetail = false }) {
+  const [active, setActive] = useState(0);
+  const shots = p.screenshots || [];
+  const shot = shots[active] || shots[0];
+  const mode = p.previewType || "browser";
+  const host = getHost(p.live);
+  const barText =
+    mode === "browser" && host
+      ? `${host}${shot.path === "/" ? "" : shot.path}`
+      : `${p.previewLabel || p.title}${shot.path ? ` — ${shot.path}` : ""}`;
+  const isMobileShot = shot.device === "mobile";
+  const isReduced = reduced();
+
+  const imgEl = (
+    <motion.img
+      key={shot.id}
+      src={shot.src}
+      alt={shot.alt}
+      width={isMobileShot ? 390 : 1440}
+      height={isMobileShot ? 844 : mode === "concept" ? 804 : 900}
+      decoding="async"
+      loading={isDetail || active > 0 ? "eager" : "lazy"}
+      initial={{ opacity: isReduced ? 1 : 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: isReduced ? 1 : 0 }}
+      transition={{ duration: isReduced ? 0 : 0.24, ease: "easeOut" }}
+    />
+  );
+
+  const screen = (
+    <div className={`browser-stage${isMobileShot ? " is-mobile" : ""}`}>
+      <AnimatePresence mode="wait">
+        {isMobileShot ? (
+          <div className="browser-phone" key={shot.id}>
+            {imgEl}
+          </div>
+        ) : (
+          imgEl
+        )}
+      </AnimatePresence>
+    </div>
+  );
+
+  return (
+    <div
+      className={`browser-mockup${mode === "concept" ? " browser-mockup-concept" : ""}${isDetail ? " browser-mockup-detail" : ""}`}
+    >
+      <div className="browser-chrome">
+        <div className="browser-top">
+          <div className="browser-dots" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </div>
+          <div className="browser-tabs" role="tablist" aria-label={`${p.title} screen views`}>
+            {shots.map((s, idx) => (
+              <button
+                key={s.id}
+                type="button"
+                role="tab"
+                aria-selected={idx === active}
+                className={idx === active ? "on" : ""}
+                onClick={() => setActive(idx)}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="browser-bar" title={mode === "browser" && host ? `https://${barText}` : barText}>
+          {mode === "browser" ? (
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true">
+              <path
+                d="M4.5 7V5a3.5 3.5 0 1 1 7 0v2M3.5 7h9a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"
+                stroke="currentColor"
+                strokeWidth="1.3"
+                strokeLinecap="round"
+              />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true">
+              <rect x="2.5" y="3" width="11" height="10" rx="2" stroke="currentColor" strokeWidth="1.3" />
+              <path d="M5.5 6.5h5M5.5 9.5h3.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+            </svg>
+          )}
+          <span>{barText}</span>
+        </div>
+      </div>
+      <div className="browser-viewport">
+        {isDetail ? (
+          screen
+        ) : (
+          <a
+            className="browser-link"
+            href={`#/project/${p.slug}`}
+            aria-label={`View ${p.title} details — showing ${shot.label} view`}
+          >
+            {screen}
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+
 const Visual = ({ p }) => p.image
   ? <img src={p.image} alt={`${p.title} preview`} loading="lazy" data-scale />
   : <div className="ph" aria-hidden="true" data-scale><span>{p.title}</span></div>;
@@ -84,21 +197,34 @@ const Visual = ({ p }) => p.image
 export const Work = () => (
   <section id="work" className="sec">
     <h2 className="title" data-reveal>Selected projects</h2>
-    {projects.map((p, i) => (
-      <article key={p.slug} className="proj" data-reveal>
-        <a className="project-preview" href={`#/project/${p.slug}`} aria-label={`View ${p.title} project details`}>
-          <div className="vis"><Visual p={p} /></div>
-        </a>
+    {projects.map((p) => (
+      <article key={p.slug} className={`proj${p.featured ? " featured" : ""}`} data-reveal>
+        {p.screenshots?.length ? (
+          <div className="project-showcase">
+            <BrowserMockup p={p} />
+          </div>
+        ) : (
+          <a className="project-preview" href={`#/project/${p.slug}`} aria-label={`View ${p.title} project details`}>
+            <div className="vis"><Visual p={p} /></div>
+          </a>
+        )}
         <div className="meta">
-          <span className="tag">{p.tag}</span>
+          {p.featured ? (
+            <div className="proj-eyebrow">
+              <span className="featured-pill">Featured Project</span>
+              <span className="tag">{p.tag}</span>
+            </div>
+          ) : (
+            <span className="tag">{p.tag}</span>
+          )}
           <h3><a className="project-title" href={`#/project/${p.slug}`}>{p.title}</a></h3>
           {p.subtitle && <p className="project-subtitle">{p.subtitle}</p>}
           <p>{p.description}</p>
           {p.stack.length > 0 && <ul className="project-stack" aria-label={`${p.title} technologies`}>{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>}
           <div className="project-actions">
             <a className="more" href={`#/project/${p.slug}`}>View project</a>
-            {p.live && <a className="btn primary" href={p.live} target="_blank" rel="noopener noreferrer">Live demo</a>}
-            {p.github && <a className="btn" href={p.github} target="_blank" rel="noopener noreferrer">GitHub</a>}
+            {p.live && <a className="btn primary" href={p.live} target="_blank" rel="noopener noreferrer">{p.liveLabel || "Live demo"}</a>}
+            {p.github && <a className="btn" href={p.github} target="_blank" rel="noopener noreferrer">{p.githubLabel || "GitHub"}</a>}
           </div>
         </div>
       </article>
@@ -112,17 +238,24 @@ export const ProjectDetail = ({ slug }) => {
   return (
     <section className="sec detail">
       <a href="#/" className="back">Back to work</a>
+      {p.featured && <div className="proj-eyebrow detail-eyebrow"><span className="featured-pill">Featured Project</span><span className="tag">{p.tag}</span></div>}
       <h1 className="title">{p.title}</h1>
       {p.subtitle && <p className="project-subtitle detail-subtitle">{p.subtitle}</p>}
       <p className="lead">{p.details || p.description}</p>
-      <div className="vis big"><Visual p={p} /></div>
+      {p.screenshots?.length ? (
+        <div className="detail-browser">
+          <BrowserMockup p={p} isDetail />
+        </div>
+      ) : (
+        <div className="vis big"><Visual p={p} /></div>
+      )}
       <div className="split">
         <div><h3>Key features</h3><ul className="plain">{p.features.map((f) => <li key={f}>{f}</li>)}</ul></div>
         {p.stack.length > 0 && <div><h3>Built with</h3><ul className="chips-i">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul></div>}
       </div>
       <div className="cta">
-        {p.live && <a className="btn primary" href={p.live} target="_blank" rel="noopener noreferrer">Open live demo</a>}
-        {p.github && <a className="btn" href={p.github} target="_blank" rel="noopener noreferrer">View on GitHub</a>}
+        {p.live && <a className="btn primary" href={p.live} target="_blank" rel="noopener noreferrer">{p.liveLabel || "Open live demo"}</a>}
+        {p.github && <a className="btn" href={p.github} target="_blank" rel="noopener noreferrer">{p.githubLabel || "View on GitHub"}</a>}
       </div>
     </section>
   );
